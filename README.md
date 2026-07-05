@@ -21,6 +21,7 @@ It was developed as part of the **AccuKnox QA Trainee Practical Assessment**.
 
 - Playwright 1.61.1
 - TypeScript
+- Python
 - Node.js
 
 ---
@@ -30,11 +31,12 @@ It was developed as part of the **AccuKnox QA Trainee Practical Assessment**.
 ```
 .
 ├── pages/
-├── tests/
+├── scripts/
 ├── test-data/
+├── tests/
 ├── AccuKnox_Manual_Test_Cases.xlsx
-├── playwright.config.ts
 ├── package.json
+├── playwright.config.ts
 └── README.md
 ```
 
@@ -55,6 +57,19 @@ This project follows the **Page Object Model (POM)** design pattern to improve c
 - Edit User
 - Validate Updated User Details
 - Delete User
+
+---
+
+## Python Scripts
+
+The project also includes two Python scripts developed for Problem Statement 2.
+
+- **health_checker.py**
+  - Checks application availability using HTTP status codes.
+
+- **system_health_monitor.py**
+  - Monitors CPU usage, memory usage, disk usage, and running processes.
+  - Displays warnings if resource usage exceeds predefined thresholds.
 
 ---
 
@@ -82,11 +97,17 @@ Install Playwright browsers:
 npx playwright install
 ```
 
+Install Python dependency:
+
+```bash
+pip3 install psutil
+```
+
 ---
 
 ## Run Tests
 
-Run all tests:
+Run all Playwright tests:
 
 ```bash
 npx playwright test
@@ -110,14 +131,27 @@ View HTML report:
 npx playwright show-report
 ```
 
+Run the Application Health Checker:
+
+```bash
+python3 scripts/health_checker.py
+```
+
+Run the System Health Monitoring Script:
+
+```bash
+python3 scripts/system_health_monitor.py
+```
+
 ---
 
 ## Notes
 
-- Uses dynamic usernames to avoid duplicate user conflicts.
+- Uses dynamic usernames to avoid duplicate user creation.
 - Uses meaningful Playwright locators.
 - Test data is maintained in `test-data/constants.ts`.
-- Follows the Page Object Model (POM).
+- Implements the Page Object Model (POM).
+- Includes both manual and automated testing deliverables.
 
 ---
 
